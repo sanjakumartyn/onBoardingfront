@@ -20,7 +20,7 @@ class WelcomeScreen extends StatelessWidget {
                 color: const Color(0xFFF8F702),
                 borderRadius: BorderRadius.circular(6),
               ),
-              child: const Icon(Icons.shield, color: Colors.black, size: 20),
+              child: const Icon(Icons.account_box_rounded, color: Colors.black, size: 20),
             ),
             const SizedBox(width: 8),
             const Text(

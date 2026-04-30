@@ -8,7 +8,7 @@ class ApiService {
     required String email,
     required String password,
   }) async {
-    final url = Uri.parse("$baseUrl/login");
+    final url = Uri.parse("$baseUrl/auth/login");
 
     final response = await http.post(
       url,
@@ -33,7 +33,7 @@ class ApiService {
   static Future<bool> signup(Map<String, dynamic> data) async {
     try {
       final response = await http.post(
-        Uri.parse("$baseUrl/signup"),
+        Uri.parse("$baseUrl/auth/signup"),
         headers: {"Content-Type": "application/json"},
         body: jsonEncode(data),
       );

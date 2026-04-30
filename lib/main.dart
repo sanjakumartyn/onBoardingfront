@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'IndividualSignUpScreen.dart';
-import 'welcome.dart';
-import 'LoginScreen.dart';
-import 'AccountSelectionScreen.dart';
+import 'Screens/individual_signup_screen.dart';
+import 'Screens/welcome.dart';
+import 'Screens/login_screen.dart';
+import 'Screens/AccountSelectionScreen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Auto KYC',
+      title: 'Enterprise User Onboarding',
       home: const LoginScreen(), // 👈 use your screen here
     );
   }

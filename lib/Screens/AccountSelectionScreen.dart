@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'IndividualSignUpScreen.dart';
-import 'LoginScreen.dart';
+import 'individual_signup_screen.dart';
+import 'login_screen.dart';
 import 'CompanySignupScreen.dart';
-
-
+import '../components/custom_button.dart';
+import '../components/form_card.dart';
 
 
 class AccountSelectionScreen extends StatefulWidget {
@@ -14,11 +14,32 @@ class AccountSelectionScreen extends StatefulWidget {
       _AccountSelectionScreenState();
 }
 
-
-
 class _AccountSelectionScreenState extends State<AccountSelectionScreen> {
   String selectedType = ""; // no default selection
+  void _handleContinue() {
+    if (selectedType.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please select an option")),
+      );
+      return;
+    }
 
+    if (selectedType == "individual") {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const IndividualSignupScreen(),
+        ),
+      );
+    } else {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const CompanySignupScreen(),
+        ),
+      );
+    }
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,15 +52,15 @@ class _AccountSelectionScreenState extends State<AccountSelectionScreen> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
-            Navigator.pop(context); // ✅ correct back
+            Navigator.pop(context);
           },
         ),
         title: Row(
           children: const [
-            Icon(Icons.shield, color: Colors.blue),
+            Icon(Icons.public, color: Colors.grey),
             SizedBox(width: 6),
             Text(
-              "Auto KYC",
+              "Enterprise User Onboarding",
               style: TextStyle(
                 color: Colors.black,
                 fontWeight: FontWeight.bold,
@@ -56,35 +77,23 @@ class _AccountSelectionScreenState extends State<AccountSelectionScreen> {
       ),
 
       // 🔹 Body
-      body: Padding(
-        padding: const EdgeInsets.all(20),
+      body: AuthCard(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 10),
+            const SizedBox(height: 16),
 
             // Title
             const Text(
               "Create your account",
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 8),
 
             const Text(
-              "Select how you'll be using TrustEngine",
+              "Select Your Role",
               style: TextStyle(color: Colors.grey),
-            ),
-
-            const SizedBox(height: 20),
-
-            // Step indicator
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _stepBar(true),
-                _stepBar(false),
-                _stepBar(false),
-              ],
             ),
 
             const SizedBox(height: 20),
@@ -94,7 +103,7 @@ class _AccountSelectionScreenState extends State<AccountSelectionScreen> {
               type: "individual",
               icon: Icons.person,
               title: "Individual",
-              subtitle: "For independent contractors and partners",
+              subtitle: "For independent users",
             ),
 
             const SizedBox(height: 15),
@@ -103,63 +112,20 @@ class _AccountSelectionScreenState extends State<AccountSelectionScreen> {
               type: "company",
               icon: Icons.business,
               title: "Company",
-              subtitle: "For registered businesses and organizations",
+              subtitle: "For businesses and organizations",
             ),
 
-            const Spacer(),
+            const SizedBox(height: 30),
 
-            // 🔹 Continue Button
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFF8F702),
-                  foregroundColor: Colors.black,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
-                onPressed: () {
-                  if (selectedType.isEmpty) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text("Please select an account type"),
-                      ),
-                    );
-                    return;
-                  }
-
-                  // Navigate based on selection
-                  if (selectedType == "company") {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const CompanySignupScreen(),
-                      ),
-                    );
-                  }
-                  else if(selectedType=="individual"){
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const IndividualSignupScreen(),
-                      ),
-                    );
-                  }
-                  else {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text("Individual flow not implemented yet"),
-                      ),
-                    );
-                  }
-                },
-                child: const Text(
-                  "Continue",
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
+              height: 50,
+              child: CustomButton(
+                text: "Continue",
+                  onPressed: _handleContinue,)
             ),
 
-            const SizedBox(height: 10),
+              const SizedBox(height: 10),
 
             // 🔹 Back to login text
             Row(
@@ -185,23 +151,8 @@ class _AccountSelectionScreenState extends State<AccountSelectionScreen> {
                 )
               ],
             ),
-
-            const SizedBox(height: 20),
           ],
         ),
-      ),
-    );
-  }
-
-  // 🔹 Step Bar
-  Widget _stepBar(bool active) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      width: 40,
-      height: 6,
-      decoration: BoxDecoration(
-        color: active ? const Color(0xFFF8F702) : Colors.grey.shade300,
-        borderRadius: BorderRadius.circular(10),
       ),
     );
   }
@@ -215,13 +166,16 @@ class _AccountSelectionScreenState extends State<AccountSelectionScreen> {
   }) {
     bool isSelected = selectedType == type;
 
-    return GestureDetector(
+    return MouseRegion(
+    cursor: SystemMouseCursors.click,
+    child: GestureDetector(
       onTap: () {
         setState(() {
           selectedType = type;
         });
       },
-      child: Container(
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: Colors.white,
@@ -268,6 +222,7 @@ class _AccountSelectionScreenState extends State<AccountSelectionScreen> {
           ],
         ),
       ),
+    )
     );
   }
 }
